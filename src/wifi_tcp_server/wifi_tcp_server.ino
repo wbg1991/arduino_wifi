@@ -43,16 +43,51 @@ void loop() {
   }
 }
 
+// ── LED 유틸 ─────────────────────────────────────────────
+void ledBlink(int times, int onMs, int offMs) {
+  for (int i = 0; i < times; i++) {
+    digitalWrite(LED_PIN, HIGH);
+    delay(onMs);
+    digitalWrite(LED_PIN, LOW);
+    delay(offMs);
+  }
+}
+
 // ── WiFi 연결 ────────────────────────────────────────────
 void connectWiFi() {
   Serial.printf("[WiFi] SSID: %s 에 연결 중...\n", WIFI_SSID);
   WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
 
+  const unsigned long TIMEOUT_MS = 20000;
+  unsigned long start = millis();
+  bool ledState = false;
+
+  // 연결 중: 500ms 주기로 깜빡임
   while (WiFi.status() != WL_CONNECTED) {
+    if (millis() - start > TIMEOUT_MS) {
+      // 연결 실패: LED 계속 켜짐
+      digitalWrite(LED_PIN, HIGH);
+      Serial.println("\n[WiFi] 연결 실패 - 20초 후 재시도");
+      delay(20000);
+      start = millis();
+      WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+    }
+    ledState = !ledState;
+    digitalWrite(LED_PIN, ledState);
     delay(500);
     Serial.print(".");
   }
-  Serial.printf("\n[WiFi] 연결됨  IP: %s\n", WiFi.localIP().toString().c_str());
+
+  // 연결 성공: 빠른 3회 점멸 후 꺼짐
+  ledBlink(3, 100, 100);
+  digitalWrite(LED_PIN, LOW);
+
+  Serial.println();
+  Serial.println("========================================");
+  Serial.printf("  [WiFi] 연결 성공!\n");
+  Serial.printf("  IP   : %s\n", WiFi.localIP().toString().c_str());
+  Serial.printf("  Port : %d\n", TCP_PORT);
+  Serial.println("========================================");
 }
 
 // ── 신규 클라이언트 수락 ─────────────────────────────────
