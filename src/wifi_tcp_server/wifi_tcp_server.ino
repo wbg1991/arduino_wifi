@@ -12,6 +12,8 @@ WiFiServer server(TCP_PORT);
 WiFiClient clients[MAX_CLIENTS];
 
 unsigned long lastBroadcast = 0;
+unsigned long lastStatus    = 0;
+#define STATUS_MS 30000
 
 // ── 함수 선언 ────────────────────────────────────────────
 void connectWiFi();
@@ -40,6 +42,15 @@ void loop() {
   if (millis() - lastBroadcast >= BROADCAST_MS) {
     lastBroadcast = millis();
     broadcastRandom();
+  }
+
+  if (millis() - lastStatus >= STATUS_MS) {
+    lastStatus = millis();
+    int connected = 0;
+    for (int i = 0; i < MAX_CLIENTS; i++)
+      if (clients[i] && clients[i].connected()) connected++;
+    Serial.printf("[Status] IP: %s  Port: %d  클라이언트: %d/%d\n",
+                  WiFi.localIP().toString().c_str(), TCP_PORT, connected, MAX_CLIENTS);
   }
 }
 
