@@ -1,7 +1,7 @@
 # Arduino CLI binary
 arduino-cli_*/
 
-# Arduino build artifacts
+# Build artifacts
 build/
 *.bin
 *.elf
