@@ -1,0 +1,25 @@
+# Arduino CLI binary
+arduino-cli_*/
+
+# Arduino build artifacts
+build/
+*.bin
+*.elf
+*.hex
+*.map
+
+# Arduino cache
+cache/
+
+# credentials / secrets
+secrets.h
+wifi_credentials.h
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+*.swp
+*~
