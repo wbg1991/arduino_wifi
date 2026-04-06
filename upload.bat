@@ -4,23 +4,23 @@ set FQBN=arduino:esp32:nano_nora
 set PORT=COM3
 set SKETCH=src\wifi_tcp_server
 
-echo [1/2] ì»´íŒŒì¼ ì¤‘...
+echo [1/2] ÄÄÆÄÀÏ Áß...
 %CLI% compile --fqbn %FQBN% %SKETCH%
 if %errorlevel% neq 0 (
-    echo [ì˜¤ë¥˜] ì»´íŒŒì¼ ì‹¤íŒ¨
+    echo [¿À·ù] ÄÄÆÄÀÏ ½ÇÆĞ
     pause
     exit /b 1
 )
 
 echo.
-echo [2/2] ì—…ë¡œë“œ ì¤‘...
+echo [2/2] ¾÷·Îµå Áß...
 %CLI% upload --fqbn %FQBN% --port %PORT% %SKETCH%
 if %errorlevel% neq 0 (
-    echo [ì˜¤ë¥˜] ì—…ë¡œë“œ ì‹¤íŒ¨
+    echo [¿À·ù] ¾÷·Îµå ½ÇÆĞ
     pause
     exit /b 1
 )
 
 echo.
-echo [ì™„ë£Œ] ì—…ë¡œë“œ ì„±ê³µ
+echo [¿Ï·á] ¾÷·Îµå ¼º°ø
 pause
